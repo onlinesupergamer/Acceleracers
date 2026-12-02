@@ -79,9 +79,9 @@ public class CarCamera : MonoBehaviour
         }
 
         Vector3 m_LocalPos = CarTarget.transform.InverseTransformPoint(transform.position);
-        float x = Mathf.Lerp(m_LocalPos.x, CameraPositionOffset.x, Time.deltaTime * SideFollowSpeed);
-        float y = Mathf.Lerp(m_LocalPos.y, CameraPositionOffset.y, Time.deltaTime * HeightFollowSpeed);
-        float z = Mathf.Lerp(m_LocalPos.z, CameraPositionOffset.z, Time.deltaTime * DistanceFollowSpeed);
+        float x = Mathf.Lerp(m_LocalPos.x, CameraPositionOffset.x, Time.deltaTime * SideFollowSpeed * m_Speed);
+        float y = Mathf.Lerp(m_LocalPos.y, CameraPositionOffset.y, Time.deltaTime * HeightFollowSpeed * m_Speed);
+        float z = Mathf.Lerp(m_LocalPos.z, CameraPositionOffset.z, Time.deltaTime * DistanceFollowSpeed * m_Speed);
 
         Vector3 m_NewPosition = new Vector3(x + m_ShakeX * m_SpeedRatio, y + m_ShakeY * m_SpeedRatio, z);
 
@@ -106,7 +106,7 @@ public class CarCamera : MonoBehaviour
 
         if (!m_Car.bIsGrounded) 
         {
-            m_CarCamera.fieldOfView = Mathf.Lerp(m_CarCamera.fieldOfView, 50, Time.deltaTime * 0.2f);
+            m_CarCamera.fieldOfView = Mathf.Lerp(m_CarCamera.fieldOfView, 40, Time.deltaTime * 0.5f);
 
         }
     }

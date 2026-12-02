@@ -73,13 +73,13 @@ public class VehicleComponent : MonoBehaviour
         if (Wheels[0].bIsGrounded || Wheels[1].bIsGrounded || Wheels[2].bIsGrounded || Wheels[3].bIsGrounded)
         {
             bIsGrounded = true;
-            CarRb.angularDamping = 0.15f;
+            CarRb.angularDamping = 0.05f;
         }
 
         else 
         {
             bIsGrounded = false;
-            CarRb.angularDamping = 0.05f;
+            CarRb.angularDamping = 0.5f;
 
         }
 
